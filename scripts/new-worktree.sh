@@ -10,7 +10,7 @@
 # If setup fails, fix it and rerun scripts/setup-worktree.sh inside the new
 # worktree (rerunning this one fails: the branch exists).
 #
-# Usage: scripts/new-worktree.sh <branch>   e.g. feat/dark-mode
+# Usage: scripts/new-worktree.sh <branch>   e.g. claude/feat-dark-mode
 set -euo pipefail
 
 branch="${1:?usage: scripts/new-worktree.sh <branch>}"

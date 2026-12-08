@@ -36,6 +36,19 @@ Under **Pull Requests**:
 A required check is named by its job id. Renaming a CI job means updating
 the ruleset, or every PR waits for a check that never comes.
 
+## Labels
+
+Issues meant for an AI agent carry a label saying which one takes them
+([decision 0005](decisions/0005-agent-handoff-through-status-file.md)).
+Labels aren't copied from a template, so create them once, from the new
+repository's folder:
+
+```sh
+gh label create agent:claude --color 7057ff --description "For Claude Code"
+gh label create agent:codex --color 0e8a16 --description "For Codex CLI"
+gh label create agent:free --color c5def5 --description "For a free agent (Antigravity CLI, Ollama)"
+```
+
 ## Security (Settings → Code security)
 
 - **Dependabot alerts** and **Dependabot security updates**: on.

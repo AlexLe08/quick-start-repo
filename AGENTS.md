@@ -2,8 +2,9 @@
 
 Instructions for AI coding agents working in this repository (Claude Code
 reads them through `CLAUDE.md`). Personal working-style preferences live in
-`CLAUDE.local.md` (gitignored). Current status and next steps live in
-`docs/roadmap.md`: read it when starting a task. `README.md` is the
+`CLAUDE.local.md` (gitignored). Plans and next steps live in
+`docs/roadmap.md`; where the current work stands, and who left it there,
+lives in `docs/status.md`. Read both when starting a task. `README.md` is the
 reference for what the project does and how to run it; read the doc that
 covers an area before changing it, and update it in the same PR when that
 area changes.
@@ -32,6 +33,8 @@ the workflow, indexed in its `README.md`.
   links into `docs/`. Keep it to what someone needs to get started.
 - `docs/`: anything longer (architecture, deployment, runbooks, plans),
   one file per subject, linked from the README.
+- `docs/status.md`: where the work in progress stands, for the next
+  agent (see Handoff between agents).
 - `docs/roadmap.md`: Now, Next up, Later and Done. A feature's Done entry
   goes in the feature's own PR, which also moves or removes its Next up
   or Later item.
@@ -81,8 +84,11 @@ the workflow, indexed in its `README.md`.
 - Commits and PR titles follow
   [Conventional Commits](https://www.conventionalcommits.org/):
   `feat`, `fix`, `docs`, `test`, `ci`, `refactor`, `chore`, `deps`,
-  `perf`, `build`. Branches are `<type>/<what-in-kebab-case>`, the type
-  matching the PR title's (`feat/dark-mode`, `fix/login-redirect`).
+  `perf`, `build`. An agent's branch is
+  `<agent>/<type>-<what-in-kebab-case>`: the agent doing the work
+  (`claude`, `codex`, `agy`), then the type matching the PR title's
+  (`claude/feat-dark-mode`, `codex/fix-login-redirect`). A branch made by
+  hand drops the agent part (`feat/dark-mode`).
 - PRs are squash-merged, the only merge the repository allows: the PR
   title and body become the one commit on `main`, so write the title like
   a commit subject. GitHub deletes the branch on merge.
@@ -124,8 +130,8 @@ role is written once, here; a tool's own agent file (`.claude/agents/`
 for Claude Code) only points to its role, so adding another tool means
 one short file per role, not a copy of the rules.
 
-- The main session orchestrates. It reads the request and
-  `docs/roadmap.md`, asks the planner for a plan when the change is more
+- The main session orchestrates. It reads the request,
+  `docs/roadmap.md` and `docs/status.md`, asks the planner for a plan when the change is more
   than a small fix, creates each task's worktree
   (`scripts/new-worktree.sh <branch>`), gives each task to an
   implementer, has the reviewer check the branch, opens the PR, and
@@ -141,6 +147,27 @@ one short file per role, not a copy of the rules.
   there for Claude Code). Add one when the same steps keep being
   explained; add an agent only when the same kind of worker keeps being
   started with the same instructions.
+
+### Handoff between agents
+
+More than one AI tool may work here (Claude Code, Codex CLI, Antigravity
+CLI, a local model through Ollama), and one may pick up where another
+stopped, for instance when a usage limit cuts a task short. They never
+talk to each other; they hand off through this file, `docs/status.md`
+and GitHub issues
+([decision 0005](docs/decisions/0005-agent-handoff-through-status-file.md)).
+
+- Before starting, read `docs/status.md` and the issue you were given.
+- Work on a branch named for the agent (`claude/…`, `codex/…`, `agy/…`;
+  see Workflow).
+- Update `docs/status.md` in every commit, not only at the end: a limit
+  can stop an agent mid-task, and the next one starts from that file.
+  Replace its fields rather than adding a log; Git keeps the history.
+- Open a PR and stop there; never merge it, unless Merging (below) says
+  `agents`.
+- Issues meant for an agent carry one label saying which:
+  `agent:claude` (Claude Code), `agent:codex` (Codex CLI) or
+  `agent:free` (a free tool, such as Antigravity CLI or Ollama).
 
 ### Planner
 
@@ -171,8 +198,8 @@ Implements one planned task in the worktree it is given.
    change touches. Check library APIs against current docs, not memory.
 3. Run `scripts/check.sh` until it passes. If it still fails after two
    honest attempts, stop and report rather than widening the change.
-4. Commit in small logical steps and push with
-   `git push -u origin <branch>`.
+4. Commit in small logical steps, each one updating `docs/status.md`,
+   and push with `git push -u origin <branch>`.
 5. Report the files changed, the check's output lines, what was verified
    and how, what wasn't, and anything noticed outside the task.
 
@@ -198,9 +225,10 @@ service.
      loosened, except the tests of code the task deletes, and the PR says
      so.
    - Scope: no drive-by refactors, renames or new dependencies.
-   - Docs: the README and `docs/` pages that now need an edit, and
+   - Docs: the README and `docs/` pages that now need an edit,
      `docs/roadmap.md`: the branch's Done entry, and its Next up or Later
-     item moved or removed.
+     item moved or removed, and `docs/status.md`: it says where the
+     branch stands.
 3. Run `scripts/check.sh` to confirm the result.
 4. Report each finding as `path:line`, severity (blocker, should-fix,
    nit), the rule or reason, and a suggested fix. Then what was checked,

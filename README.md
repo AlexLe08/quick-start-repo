@@ -59,6 +59,7 @@ Every project gets:
 | `.github/rulesets/` | Rulesets to import: `main` protected, squash only, `check`, `pr-title`, `gitleaks` and `typos` required; release tags locked |
 | `docs/decisions/` | Decision records, starting with the workflow's |
 | `docs/roadmap.md` | Now, Next up, Later, Done |
+| `docs/status.md` | Where the work in progress stands, updated in every commit so another agent can pick it up |
 | `docs/github-setup.md` | The settings to apply by hand |
 | `docs/releasing.md` | Versions, changelog, tags, and publishing to npm, for a project that releases |
 | `.githooks/pre-commit` | Checks the staged files before each commit: the language's formatter and linter (`scripts/check-staged.sh`), and typos and gitleaks when they're installed. `scripts/setup-worktree.sh` turns it on |
@@ -93,7 +94,11 @@ it back.
 - Small PRs to `main`, squash-merged, titled in
   [Conventional Commits](https://www.conventionalcommits.org/)
   (`feat: …`), on branches named `feat/…`
-  ([decision 0001](docs/decisions/0001-small-prs-squash-only.md)).
+  ([decision 0001](docs/decisions/0001-small-prs-squash-only.md)), or
+  `claude/feat-…` when an agent made it.
+- AI agents hand off through `docs/status.md`, updated in every commit,
+  and take issues labeled `agent:claude`, `agent:codex` or `agent:free`
+  ([decision 0005](docs/decisions/0005-agent-handoff-through-status-file.md)).
 - `README.md` says what the project is and how to run it; anything longer
   goes in `docs/`, and decisions in `docs/decisions/`.
 - AI instructions live in `AGENTS.md`
