@@ -1,6 +1,6 @@
 # 0001: Small PRs to `main`, squash-merged, titled in Conventional Commits
 
-Status: Accepted · 2026-11-26
+Status: Accepted · 2026-11-26; superseded in part by 0005 (agents' branch names)
 
 ## Context
 

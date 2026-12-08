@@ -14,7 +14,7 @@ the main session then merges it is set under Merging in `AGENTS.md`.
 2. Push it: `git push -u origin <branch>` (never `--force`, never
    `main`).
 3. Write the title as a commit subject in Conventional Commits form, the
-   type matching the branch's (`feat/dark-mode` → `feat: dark mode`). It
+   type matching the branch's (`claude/feat-dark-mode` → `feat: dark mode`). It
    becomes the squash commit on `main`.
 4. Write the body to `.logs/pr-body.md`, following
    `.github/pull_request_template.md`: what changes and why in a few
