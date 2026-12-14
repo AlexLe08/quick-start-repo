@@ -40,6 +40,9 @@ defaults were unclear when applied:
   changes were split into halves that ship together (#203 and #202,
   #205 and #204, #207 and #206).
 
+It sizes decision [0001](0001-small-prs-squash-only.md)'s "small PRs,
+one change each" and leaves 0001 standing.
+
 ## Decision
 
 The four habits go into `AGENTS.md` as a Working habits section, with a
@@ -54,7 +57,10 @@ section and a Revisit when line, and the reviewer checks both.
 ## Consequences
 
 - Projects made from the template inherit the habits; existing projects
-  pick them up only when their `AGENTS.md` is updated to match.
+  pick them up only when their `AGENTS.md` is updated to match. Each
+  project gets its own copy of the Workload and Toolset repos lines; the
+  weekly report reads quick-start-repo's, so a project shouldn't change
+  its copy.
 - The Workload numbers are this record's defaults, not measured limits:
   the first week ran above the daily count on three of seven days. If
   the owner wants different numbers, the Workload line is the one place
