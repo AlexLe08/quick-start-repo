@@ -123,6 +123,46 @@ the workflow, indexed in its `README.md`.
   `gh pr create` asks for both), or on GitHub. Fill in the template,
   including what you couldn't verify. The `open-pr` skill has the steps.
 
+## Working habits
+
+The owner's four habits for every project made from this template
+([decision 0006](docs/decisions/0006-working-habits.md)). The weekly
+status report grades each week against them; agents follow them while
+planning and reviewing.
+
+Workload: one focus repo a week, plus at most one side repo; at most 8 of
+the owner's PRs merged a day; the owner deep-reads 1–2 PRs a week.
+
+Toolset repos: dotfiles, quick-start-repo
+
+1. **Limit active projects** (the Workload line). A repo is active in a
+   week when one of the owner's PRs merged there. Days are counted in
+   US Eastern time. Neither repos on the Toolset repos line nor a PR
+   that only copies a toolset change into a project (such as the same
+   `AGENTS.md` rule landing in each repo) make a repo active, though the
+   PR still counts toward its day. Dependabot's PRs count toward
+   neither. A deep read is a PR the owner reviews line by line and
+   leaves a comment or review on, so it shows on GitHub.
+2. **Model threats before building, and use standard tools.** A change
+   that touches authentication or authorization, cryptography, secrets,
+   an endpoint reachable from the internet, or input from outside the
+   project (a third-party API or feed) links a decision record with a
+   filled **Threat model** section (see `docs/decisions/0000-template.md`)
+   before its first code PR. It prefers standard tools (TLS, OAuth,
+   HMAC-signed requests, mTLS, Cloudflare Access, the platform's own
+   permission checks) over custom schemes, and names any custom piece.
+   The reviewer checks it as a security review.
+3. **Write down your limits.** A new design's record says in its
+   Consequences what it can't do or how far it scales (for example,
+   in-memory state means one process only) and ends with a
+   **Revisit when** line naming concrete triggers.
+4. **Size PRs by what can ship.** A PR is one change that can be reviewed
+   and shipped on its own, roughly 200–400 changed lines, counting code
+   and tests but not lockfiles, generated files or recorded fixtures.
+   Split a larger change where each part ships on its own; don't split
+   one change into "part a / part b" PRs that only work together, and
+   don't merge a series of tiny PRs that are really one change.
+
 ## Agent workflow
 
 A task too big for one pass is split between specialized agents. Each
@@ -225,6 +265,10 @@ service.
      loosened, except the tests of code the task deletes, and the PR says
      so.
    - Scope: no drive-by refactors, renames or new dependencies.
+   - Working habits: a change habit 2 covers links a record with a
+     filled Threat model, checked against the diff; a new design's
+     record names its limits and a Revisit when line; the PR's size
+     fits habit 4.
    - Docs: the README and `docs/` pages that now need an edit,
      `docs/roadmap.md`: the branch's Done entry, and its Next up or Later
      item moved or removed, and `docs/status.md`: it says where the
