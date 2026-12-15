@@ -39,6 +39,9 @@ defaults were unclear when applied:
   mostly real responses), which nothing said whether to count. Several
   changes were split into halves that ship together (#203 and #202,
   #205 and #204, #207 and #206).
+  Split by kind, the 43 shrimp-fried-this-rice PRs from 2026-12-08 to
+  12-14 that changed code were 47% code, 45% tests and 8% Markdown; the
+  median changed 411 lines of code, and 40 of 43 changed 600 or fewer.
 
 It sizes decision [0001](0001-small-prs-squash-only.md)'s "small PRs,
 one change each" and leaves 0001 standing.
@@ -48,7 +51,8 @@ one change each" and leaves 0001 standing.
 The four habits go into `AGENTS.md` as a Working habits section, with a
 Workload line and a Toolset repos line the report reads, and the
 clarifications above settled: toolset copies and Dependabot don't make a
-repo active, fixtures and lockfiles don't count toward a PR's size, a
+repo active, a PR's size counts production code only (at most about
+600 lines; tests, docs, fixtures and lockfiles don't count), a
 deep read shows on GitHub. The record template gains a Threat model
 section and a Revisit when line, and the reviewer checks both.
 
@@ -65,6 +69,9 @@ section and a Revisit when line, and the reviewer checks both.
   the first week ran above the daily count on three of seven days. If
   the owner wants different numbers, the Workload line is the one place
   to change them.
+- The size cap is for the owner's review and each deploy, not for a
+  reviewer agent, which reads long diffs: counting only production code
+  keeps well-tested PRs from looking bigger than thinly tested ones.
 - A deep read has to leave a trace on GitHub (a comment or review) to be
   counted; reading without one goes unseen by the report.
 - A Threat model section before the first code PR adds a step to every

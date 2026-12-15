@@ -160,8 +160,11 @@ Toolset repos: dotfiles, quick-start-repo
    in-memory state means one process only) and ends with a
    **Revisit when** line naming concrete triggers.
 4. **Size PRs by what can ship.** A PR is one change that can be reviewed
-   and shipped on its own, roughly 200–400 changed lines, counting code
-   and tests but not lockfiles, generated files or recorded fixtures.
+   and shipped on its own, at most about 600 changed lines of production
+   code. Tests, docs, lockfiles, generated files and recorded fixtures
+   don't count: tests are as long as the behaviour needs, and a PR isn't
+   cut thinner to test less. Over 600, the plan says why the change
+   can't be thinner and the reviewer marks it for the owner's deep read.
    Split a larger change where each part ships on its own; don't split
    one change into "part a / part b" PRs that only work together, and
    don't merge a series of tiny PRs that are really one change. A PR
