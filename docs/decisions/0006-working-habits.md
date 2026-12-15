@@ -56,7 +56,7 @@ repo active, a PR's size counts production code only (at most about
 deep read shows on GitHub. The record template gains a Threat model
 section and a Revisit when line, and the reviewer checks both.
 
-**Why:** As part of an ongoing feedback loop I set for myself with assistance from Claude, this proposal is the result of evaluating my workweek and striving to improve myself as a senior engineer by helping enforce senior habits I may be missing from my workflow. Some of the numbers and decisions are based on findings from my Discord bot repo's development workflow. For example, agents review long diffs well, and counting tests and docs line changes would penalises well-tested work when the criteria flags solely off length. The threat models were also absent from the work process, resulting in a few security gaps in my projects found by agents much alter in development.  
+**Why:** As part of an ongoing feedback loop I set for myself with assistance from Claude, this proposal is the result of evaluating my workweek and striving to improve myself as a senior engineer by helping enforce senior habits I may be missing from my workflow. Some of the numbers and decisions are based on findings from my Discord bot repo's development workflow. For example, agents review long diffs well, and counting tests and docs line changes would penalises well-tested work when the criteria flags solely off length. The threat models were also absent from the work process, resulting in a few security gaps in my projects found by agents much alter in development.
 
 ## Consequences
 
