@@ -78,9 +78,10 @@ the workflow, indexed in its `README.md`.
 - `main` is protected by a ruleset: branch off `main`, open a PR, CI
   green, then the merge, by whoever Merging (under Agent workflow) names.
   Never push to `main` (the one exception was the setup commit, pushed
-  before the rulesets existed). Keep PRs small, one change each; a large
-  change is a series of them, each passing the checks. When one PR needs
-  another that hasn't merged, base it on that branch and say so.
+  before the rulesets existed). Keep PRs small, one change each (sized
+  as in Working habits); a large change is a series of them, each
+  passing the checks. When one PR needs another that hasn't merged, base
+  it on that branch and say so.
 - Commits and PR titles follow
   [Conventional Commits](https://www.conventionalcommits.org/):
   `feat`, `fix`, `docs`, `test`, `ci`, `refactor`, `chore`, `deps`,
@@ -122,6 +123,56 @@ the workflow, indexed in its `README.md`.
   the body following `.github/pull_request_template.md` (plain
   `gh pr create` asks for both), or on GitHub. Fill in the template,
   including what you couldn't verify. The `open-pr` skill has the steps.
+
+## Working habits
+
+The owner's four habits for every project made from this template
+([decision 0006](docs/decisions/0006-working-habits.md)). The weekly
+status report grades each week against them; agents follow them while
+planning and reviewing.
+
+Workload: one focus repo a week, plus at most one side repo; at most 8 of
+the owner's PRs merged a day; the owner deep-reads 1–2 PRs a week. PRs
+opened from the weekly status report's feedback count toward neither.
+
+Toolset repos: dotfiles, quick-start-repo, job-huntinator
+
+1. **Limit active projects** (the Workload line). A repo is active in a
+   week when one of the owner's PRs merged there. Days are counted in
+   US Eastern time. Neither repos on the Toolset repos line nor a PR
+   that only copies a toolset change into a project (such as the same
+   `AGENTS.md` rule landing in each repo) make a repo active, though the
+   PR still counts toward its day, as do PRs in toolset repos. Bots'
+   PRs (Dependabot or any other) count toward neither, nor do PRs opened
+   from the weekly status report's feedback. Toolset repos are tooling
+   for the owner's other work or future projects, not projects of their
+   own. A deep read is a PR the owner reviews line by line and leaves a
+   comment or review on, so it shows on GitHub.
+2. **Model threats before building, and use standard tools.** A change
+   that touches authentication or authorization, cryptography, secrets,
+   an endpoint reachable from the internet, or input from outside the
+   project (a third-party API or feed) links a decision record with a
+   filled **Threat model** section (see `docs/decisions/0000-template.md`),
+   in its first code PR or a record-only PR before it. It prefers
+   standard tools (TLS, OAuth, HMAC-signed requests, mTLS, Cloudflare
+   Access, the platform's own permission checks) over custom schemes,
+   and names any custom piece.
+   The reviewer checks it as a security review.
+3. **Write down your limits.** Every new record says in its
+   Consequences what it can't do or how far it scales (for example,
+   in-memory state means one process only) and ends with a
+   **Revisit when** line naming concrete triggers.
+4. **Size PRs by what can ship.** A PR is one change that can be reviewed
+   and shipped on its own, at most about 600 changed lines of production
+   code. Tests, docs, lockfiles, generated files and recorded fixtures
+   don't count: tests are as long as the behaviour needs, and a PR isn't
+   cut thinner to test less. Over 600, the plan says why the change
+   can't be thinner and the reviewer marks it for the owner's deep read.
+   Split a larger change where each part ships on its own; don't split
+   one change into "part a / part b" PRs that only work together, and
+   don't merge a series of tiny PRs that are really one change. A PR
+   stacked on another (see Workflow) is fine when its base ships on its
+   own.
 
 ## Agent workflow
 
@@ -179,10 +230,12 @@ Plans one change; read-only, never edits.
    pick one, and say why it beats the others.
 3. Write the plan:
    - The goal, and what is out of scope.
-   - Tasks in order, each small enough to review as one PR. For each: a
-     branch name, the files to change, the tests to add, the rules and
-     decision records that apply, and how to verify it beyond
-     `scripts/check.sh`.
+   - Tasks in order, each one PR sized as in Working habits (habit 4).
+     A task habit 2 covers comes after, or with, its record's Threat
+     model, and each record to propose names its limits and a Revisit
+     when line. For each task: a branch name, the files to change, the
+     tests to add, the rules and decision records that apply, and how to
+     verify it beyond `scripts/check.sh`.
    - New dependencies (the owner's call), decision records to propose,
      and docs or roadmap updates.
    - Open questions only the owner can answer.
@@ -225,6 +278,10 @@ service.
      loosened, except the tests of code the task deletes, and the PR says
      so.
    - Scope: no drive-by refactors, renames or new dependencies.
+   - Working habits: a change habit 2 covers links a record with a
+     filled Threat model, checked against the diff; a new design's
+     record names its limits and a Revisit when line; the PR's size
+     fits habit 4.
    - Docs: the README and `docs/` pages that now need an edit,
      `docs/roadmap.md`: the branch's Done entry, and its Next up or Later
      item moved or removed, and `docs/status.md`: it says where the

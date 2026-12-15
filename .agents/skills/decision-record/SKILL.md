@@ -13,13 +13,17 @@ description: Drafts a decision record in docs/decisions/ for a choice that shape
    the decision in a few words: `NNNN-short-name.md`.
 3. Fill it in:
    - Title: the decision in a few words.
-   - Status: `Accepted · YYYY-MM-DD`, today's date.
+   - Status: `Accepted · YYYY-MM-DD`, today's date, or
+     `Proposed · YYYY-MM-DD` when the owner hasn't decided yet.
    - Context: what was true when it was decided, as facts, with PR
      numbers or commits.
    - Decision: what was decided, in a sentence or two.
    - **Why:** leave `TODO(Alex)`. The owner writes it; never draft it.
+   - Threat model: only for the areas habit 2 names (`AGENTS.md`,
+     Working habits); delete the section otherwise.
    - Consequences: what it makes easier, what it costs, what it rules
-     out, and what would make it worth revisiting.
+     out, its limits, and a `Revisit when:` line naming concrete
+     triggers.
 4. Add a row to the table in `docs/decisions/README.md`.
 5. If it supersedes a record, set that record's status to
    `Superseded by NNNN`, or `Superseded in part by NNNN (what changed)`,
