@@ -127,8 +127,9 @@ the workflow, indexed in its `README.md`.
 ## Working habits
 
 The owner's four habits for every project made from this template
-([decision 0006](docs/decisions/0006-working-habits.md)). The weekly status report grades each week against
-them; agents follow them while planning and reviewing.
+([decision 0006](docs/decisions/0006-working-habits.md)). The weekly
+status report grades each week against them; agents follow them while
+planning and reviewing.
 
 Workload: one focus repo a week, plus at most one side repo; at most 8 of
 the owner's PRs merged a day; the owner deep-reads 1–2 PRs a week. PRs
@@ -145,9 +146,8 @@ Toolset repos: dotfiles, quick-start-repo, job-huntinator
    PRs (Dependabot or any other) count toward neither, nor do PRs opened
    from the weekly status report's feedback. Toolset repos are tooling
    for the owner's other work or future projects, not projects of their
-   own. A deep read is a
-   PR the owner reviews line by line and leaves a comment or review on,
-   so it shows on GitHub.
+   own. A deep read is a PR the owner reviews line by line and leaves a
+   comment or review on, so it shows on GitHub.
 2. **Model threats before building, and use standard tools.** A change
    that touches authentication or authorization, cryptography, secrets,
    an endpoint reachable from the internet, or input from outside the
