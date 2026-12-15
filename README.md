@@ -111,7 +111,7 @@ it back.
   [decision 0004](docs/decisions/0004-who-merges-is-per-project.md)).
 - Four working habits: limit active projects, model threats before
   building, write down limits, size PRs by what can ship (`AGENTS.md`,
-  [decision 0006](docs/decisions/0006-working-habits.md), proposed).
+  [decision 0006](docs/decisions/0006-working-habits.md)).
 - Free tiers only.
 
 ## Changing the template

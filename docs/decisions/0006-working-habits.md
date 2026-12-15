@@ -1,6 +1,6 @@
 # 0006: Four working habits, written into `AGENTS.md`
 
-Status: Proposed · 2026-12-14
+Status: Accepted · 2026-12-15
 
 ## Context
 
@@ -50,8 +50,9 @@ one change each" and leaves 0001 standing.
 
 The four habits go into `AGENTS.md` as a Working habits section, with a
 Workload line and a Toolset repos line the report reads, and the
-clarifications above settled: toolset copies and Dependabot don't make a
-repo active, a PR's size counts production code only (at most about
+clarifications above settled: toolset copies, Dependabot and PRs from
+the weekly report's feedback don't make a repo active or count toward a
+day, job-huntinator joins the toolset repos, a PR's size counts production code only (at most about
 600 lines; tests, docs, fixtures and lockfiles don't count), a
 deep read shows on GitHub. The record template gains a Threat model
 section and a Revisit when line, and the reviewer checks both.
