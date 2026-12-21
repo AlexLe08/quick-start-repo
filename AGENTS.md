@@ -147,7 +147,12 @@ Toolset repos: dotfiles, quick-start-repo, job-huntinator
    from the weekly status report's feedback. Toolset repos are tooling
    for the owner's other work or future projects, not projects of their
    own. A deep read is a PR the owner reviews line by line and leaves a
-   comment or review on, so it shows on GitHub.
+   comment or review on, so it shows on GitHub. The week's deep reads
+   are drawn from the reviewer's deep-read candidates (habit 4's PRs
+   over 600 lines, and changes habit 2 covers): habit 2's first, then
+   the largest. A candidate may merge without one; the weekly status
+   report lists it as unread
+   ([decision 0007](docs/decisions/0007-deep-reads-drawn-from-candidates.md)).
 2. **Model threats before building, and use standard tools.** A change
    that touches authentication or authorization, cryptography, secrets,
    an endpoint reachable from the internet, or input from outside the
@@ -168,6 +173,9 @@ Toolset repos: dotfiles, quick-start-repo, job-huntinator
    don't count: tests are as long as the behaviour needs, and a PR isn't
    cut thinner to test less. Over 600, the plan says why the change
    can't be thinner and the reviewer marks it for the owner's deep read.
+   A plan whose PRs would give the week more deep-read candidates than
+   the Workload line's deep reads says so, so the owner can cut thinner
+   or choose which to read before the work starts.
    Split a larger change where each part ships on its own; don't split
    one change into "part a / part b" PRs that only work together, and
    don't merge a series of tiny PRs that are really one change. A PR
