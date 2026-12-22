@@ -1,6 +1,6 @@
 # 0006: Four working habits, written into `AGENTS.md`
 
-Status: Accepted · 2026-12-15
+Status: Accepted · 2026-12-15; superseded in part by [0007](0007-deep-reads-drawn-from-candidates.md) (a deep read marked with a label, not a comment)
 
 ## Context
 
