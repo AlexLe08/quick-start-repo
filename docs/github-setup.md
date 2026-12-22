@@ -57,6 +57,15 @@ weekly status report counts
 gh label create deep-read --color 1d76db --description "The owner deep-read this PR"
 ```
 
+`pr-title.yml` creates the type labels it sets the first time it needs
+one. Agents add `accessibility` to a PR that changes how a page works
+with a keyboard or a screen reader, so create it too
+([decision 0008](decisions/0008-prs-labelled-by-type-docs-and-accessibility.md)):
+
+```sh
+gh label create accessibility --color 5319e7 --description "Barrier affecting people with disabilities"
+```
+
 ## Security (Settings → Code security)
 
 - **Dependabot alerts** and **Dependabot security updates**: on.

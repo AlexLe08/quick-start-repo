@@ -21,7 +21,10 @@ the main session then merges it is set under Merging in `AGENTS.md`.
    lines, screenshots (or "None: no visible change."), the checklist
    ticked only where true, and what wasn't verified (or "Nothing"). Name
    any test removed with the code it tested.
-5. Open it: `gh pr create --title "<type>: …" --body-file .logs/pr-body.md`.
+5. Open it: `gh pr create --title "<type>: …" --body-file .logs/pr-body.md`,
+   adding `--label documentation` or `--label accessibility` where
+   `AGENTS.md`'s Labels say so. The type's label comes from
+   `pr-title.yml`; never add `deep-read`.
 6. Report the PR's link and what it waits on: CI, then the owner's
    review and merge, or, with `Merges: agents`, the merge as `AGENTS.md`
    describes it.

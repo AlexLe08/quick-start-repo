@@ -123,6 +123,16 @@ the workflow, indexed in its `README.md`.
   the body following `.github/pull_request_template.md` (plain
   `gh pr create` asks for both), or on GitHub. Fill in the template,
   including what you couldn't verify. The `open-pr` skill has the steps.
+- Labels ([decision 0008](docs/decisions/0008-prs-labelled-by-type-docs-and-accessibility.md)):
+  `pr-title.yml` labels a PR by its title's type (`feat` enhancement,
+  `fix` bug, `docs` documentation, `deps` dependencies, `ci` ci, a `!`
+  breaking). The agent opening it adds, with `gh pr create --label`,
+  `documentation` to a PR of another type that changes `AGENTS.md`, a
+  decision record or a plan, and `accessibility` to one that changes how
+  a page works with a keyboard or a screen reader. `deep-read`, the
+  `agent:*` labels and the triage labels (`duplicate`, `invalid`,
+  `wontfix`, `question`, `help wanted`, `good first issue`) are the
+  owner's: agents never add or remove them.
 
 ## Working habits
 
