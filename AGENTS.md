@@ -148,12 +148,13 @@ Toolset repos: dotfiles, quick-start-repo, job-huntinator
    for the owner's other work or future projects, not projects of their
    own. A deep read is a PR the owner reviews line by line; the owner
    adds the `deep-read` label to it, so the weekly status report can
-   count it. No comment or review is needed. A deep-read candidate
-   is a PR over 600 lines (habit 4) or a change habit 2 covers, and
+   count it. No comment or review is needed, and agents never add or
+   remove the label. A deep-read candidate is a PR over about 600 lines
+   of production code (habit 4) or a change habit 2 covers, and
    nothing else. The week's deep reads are drawn from the candidates:
    habit 2's first, each group largest first. A candidate may merge
-   without one; the weekly status report lists it as unread (no
-   `deep-read` label)
+   without one; the weekly status report lists it as having no
+   `deep-read` label
    ([decision 0007](docs/decisions/0007-deep-reads-drawn-from-candidates.md)).
 2. **Model threats before building, and use standard tools.** A change
    that touches authentication or authorization, cryptography, secrets,
@@ -293,8 +294,8 @@ service.
    - Working habits: a change habit 2 covers links a record with a
      filled Threat model, checked against the diff; a new design's
      record names its limits and a Revisit when line; the PR's size
-     fits habit 4. Mark the PR a deep-read candidate if it is over 600
-     lines of production code or habit 2 covers it, and for no other
+     fits habit 4. Mark the PR a deep-read candidate if it is over about
+     600 lines of production code or habit 2 covers it, and for no other
      reason (raise other concerns as findings).
    - Docs: the README and `docs/` pages that now need an edit,
      `docs/roadmap.md`: the branch's Done entry, and its Next up or Later

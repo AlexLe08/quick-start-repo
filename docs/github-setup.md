@@ -49,6 +49,14 @@ gh label create agent:codex --color 0e8a16 --description "For Codex CLI"
 gh label create agent:free --color c5def5 --description "For a free agent (Antigravity CLI, Ollama)"
 ```
 
+The owner marks a PR he has deep-read with a `deep-read` label, which the
+weekly status report counts
+([decision 0007](decisions/0007-deep-reads-drawn-from-candidates.md)):
+
+```sh
+gh label create deep-read --color 1d76db --description "The owner deep-read this PR"
+```
+
 ## Security (Settings → Code security)
 
 - **Dependabot alerts** and **Dependabot security updates**: on.

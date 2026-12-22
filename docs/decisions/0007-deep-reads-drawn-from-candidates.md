@@ -4,8 +4,9 @@ Status: Proposed · 2026-12-22
 
 ## Context
 
-[0006](0006-working-habits.md) set three rules about deep reads that
-don't fit together:
+[0006](0006-working-habits.md) left two things about deep reads
+unsettled: what counts as a candidate, and how a deep read is recorded.
+Its rules:
 
 - Habit 1's Workload line: the owner deep-reads 1–2 PRs a week.
 - 0006's definition: a deep read leaves a comment or review on GitHub,
@@ -39,8 +40,7 @@ a line comment on a body limit. The report therefore counted one deep
 read and 16 candidates merged unread. On 2026-12-22 the owner said he
 had deep-read every marked PR, and hadn't thought a comment was needed
 as proof. So the trace rule made the report wrong about what he had
-done. The comment it asks for is ceremony: a line written only so that
-the read shows.
+done.
 
 The same week also shows the Workload line's 1–2 deep reads a week is
 far below what the owner did: 17.
@@ -70,9 +70,10 @@ owner can cut thinner or choose which to read.
   the PR, not what he found, as a comment would.
 - The label works after the merge too, so a read done later still
   counts in that week's report if it is added before the report runs.
-- Each repository needs a `deep-read` label. Projects made from the
-  template don't get one automatically, and nothing here creates it;
-  the owner creates it once per repository.
+- Each repository needs a `deep-read` label. Labels aren't copied from
+  a template, so `docs/github-setup.md` lists the command to create it
+  with the other labels; existing repositories (none has it yet) need it
+  created by hand.
 - The weekly status report is a scheduled task outside this repository.
   It counts the label only because its prompt asks it to.
 - Reasons beyond size and habit 2 (a startup check, as in #245) no
@@ -86,7 +87,9 @@ owner can cut thinner or choose which to read.
   its own PRs, so a week can still go over through several smaller
   plans or ad-hoc PRs.
 - The Workload line's 1–2 deep reads a week is left as it is, though
-  the owner did 17 this week. Changing it is the owner's call.
+  the owner did 17 this week. Changing it is the owner's call. While it
+  stays at 2, the planner's warning would fire in most weeks like this
+  one.
 - Revisit when: the owner changes the Workload line's deep reads; the
   label is forgotten often enough that the report's count misleads; or
   a habit 2 candidate causes an incident after merging without a deep
