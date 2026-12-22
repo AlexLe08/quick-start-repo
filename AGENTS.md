@@ -132,7 +132,7 @@ status report grades each week against them; agents follow them while
 planning and reviewing.
 
 Workload: one focus repo a week, plus at most one side repo; at most 8 of
-the owner's PRs merged a day; the owner deep-reads 1–2 PRs a week. PRs
+the owner's PRs merged a day; the owner deep-reads up to 10 PRs a week. PRs
 opened from the weekly status report's feedback count toward neither.
 
 Toolset repos: dotfiles, quick-start-repo, job-huntinator
@@ -146,8 +146,16 @@ Toolset repos: dotfiles, quick-start-repo, job-huntinator
    PRs (Dependabot or any other) count toward neither, nor do PRs opened
    from the weekly status report's feedback. Toolset repos are tooling
    for the owner's other work or future projects, not projects of their
-   own. A deep read is a PR the owner reviews line by line and leaves a
-   comment or review on, so it shows on GitHub.
+   own. A deep read is a PR the owner reviews line by line; the owner
+   adds the `deep-read` label to it, so the weekly status report can
+   count it. No comment or review is needed, and agents never add or
+   remove the label. A deep-read candidate is a PR over about 600 lines
+   of production code (habit 4) or a change habit 2 covers, and
+   nothing else. The week's deep reads are drawn from the candidates:
+   habit 2's first, each group largest first. A candidate may merge
+   without one; the weekly status report lists it as having no
+   `deep-read` label
+   ([decision 0007](docs/decisions/0007-deep-reads-drawn-from-candidates.md)).
 2. **Model threats before building, and use standard tools.** A change
    that touches authentication or authorization, cryptography, secrets,
    an endpoint reachable from the internet, or input from outside the
@@ -168,6 +176,9 @@ Toolset repos: dotfiles, quick-start-repo, job-huntinator
    don't count: tests are as long as the behaviour needs, and a PR isn't
    cut thinner to test less. Over 600, the plan says why the change
    can't be thinner and the reviewer marks it for the owner's deep read.
+   A plan whose PRs would give the week more than 10 deep-read
+   candidates (habit 1) says so, so the owner can cut thinner or choose
+   which to read before the work starts.
    Split a larger change where each part ships on its own; don't split
    one change into "part a / part b" PRs that only work together, and
    don't merge a series of tiny PRs that are really one change. A PR
@@ -230,7 +241,9 @@ Plans one change; read-only, never edits.
    pick one, and say why it beats the others.
 3. Write the plan:
    - The goal, and what is out of scope.
-   - Tasks in order, each one PR sized as in Working habits (habit 4).
+   - Tasks in order, each one PR sized as in Working habits (habit 4),
+     saying when they would give the week more than 10 deep-read
+     candidates.
      A task habit 2 covers comes after, or with, its record's Threat
      model, and each record to propose names its limits and a Revisit
      when line. For each task: a branch name, the files to change, the
@@ -281,7 +294,9 @@ service.
    - Working habits: a change habit 2 covers links a record with a
      filled Threat model, checked against the diff; a new design's
      record names its limits and a Revisit when line; the PR's size
-     fits habit 4.
+     fits habit 4. Mark the PR a deep-read candidate if it is over about
+     600 lines of production code or habit 2 covers it, and for no other
+     reason (raise other concerns as findings).
    - Docs: the README and `docs/` pages that now need an edit,
      `docs/roadmap.md`: the branch's Done entry, and its Next up or Later
      item moved or removed, and `docs/status.md`: it says where the
