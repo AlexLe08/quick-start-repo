@@ -132,7 +132,7 @@ status report grades each week against them; agents follow them while
 planning and reviewing.
 
 Workload: one focus repo a week, plus at most one side repo; at most 8 of
-the owner's PRs merged a day; the owner deep-reads 1–2 PRs a week. PRs
+the owner's PRs merged a day; the owner deep-reads up to 10 PRs a week. PRs
 opened from the weekly status report's feedback count toward neither.
 
 Toolset repos: dotfiles, quick-start-repo, job-huntinator
@@ -176,7 +176,7 @@ Toolset repos: dotfiles, quick-start-repo, job-huntinator
    don't count: tests are as long as the behaviour needs, and a PR isn't
    cut thinner to test less. Over 600, the plan says why the change
    can't be thinner and the reviewer marks it for the owner's deep read.
-   A plan whose PRs would give the week more than 2 deep-read
+   A plan whose PRs would give the week more than 10 deep-read
    candidates (habit 1) says so, so the owner can cut thinner or choose
    which to read before the work starts.
    Split a larger change where each part ships on its own; don't split
@@ -242,7 +242,7 @@ Plans one change; read-only, never edits.
 3. Write the plan:
    - The goal, and what is out of scope.
    - Tasks in order, each one PR sized as in Working habits (habit 4),
-     saying when they would give the week more than 2 deep-read
+     saying when they would give the week more than 10 deep-read
      candidates.
      A task habit 2 covers comes after, or with, its record's Threat
      model, and each record to propose names its limits and a Revisit

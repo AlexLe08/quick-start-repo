@@ -57,9 +57,10 @@ A deep-read candidate is a PR over about 600 lines of production code
 else as one. The week's deep reads are drawn from the candidates: habit
 2's first, each group largest first. A candidate may merge without a
 deep read, and the weekly status report lists the candidates with no
-`deep-read` label. A plan whose PRs would give the week more than the
-Workload line's 2 candidates says so before the work starts, so the
-owner can cut thinner or choose which to read.
+`deep-read` label. The Workload line's deep reads go from 1–2 to up to 10 a week,
+and a plan whose PRs would give the week more than 10 candidates says
+so before the work starts, so the owner can cut thinner or choose which
+to read.
 
 **Why:** I read every PR flagged for a deep read this week, but the report counted one, because I only commented when I had feedback. A comment written just to prove I read something is busywork, and it waters down the comments that carry real feedback. A label takes one click, even after merging, so the report can reflect what I actually did. Security-sensitive PRs still come first when I can't read everything, and I'm raising the weekly deep-read number to match how I actually work.
 
@@ -86,10 +87,10 @@ owner can cut thinner or choose which to read.
   can't enforce anything: the owner may still go ahead. A plan sees only
   its own PRs, so a week can still go over through several smaller
   plans or ad-hoc PRs.
-- The Workload line's 1–2 deep reads a week is left as it is, though
-  the owner did 17 this week. Changing it is the owner's call. While it
-  stays at 2, the planner's warning would fire in most weeks like this
-  one.
+- Up to 10 deep reads a week is still below the 17 the owner did this
+  week, so a week like this one would trigger the planner's warning.
+  Past 10, the order (habit 2's first, then the largest) says which to
+  read.
 - Revisit when: the owner changes the Workload line's deep reads; the
   label is forgotten often enough that the report's count misleads; or
   a habit 2 candidate causes an incident after merging without a deep
