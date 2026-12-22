@@ -61,7 +61,7 @@ deep read, and the weekly status report lists the candidates with no
 Workload line's 2 candidates says so before the work starts, so the
 owner can cut thinner or choose which to read.
 
-**Why:** TODO(Alex)
+**Why:** I read every PR flagged for a deep read this week, but the report counted one, because I only commented when I had feedback. A comment written just to prove I read something is busywork, and it waters down the comments that carry real feedback. A label takes one click, even after merging, so the report can reflect what I actually did. Security-sensitive PRs still come first when I can't read everything, and I'm raising the weekly deep-read number to match how I actually work.
 
 ## Consequences
 
