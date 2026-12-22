@@ -46,10 +46,12 @@ jobs:
   # labels its own dependencies anyway).
   label:
     if: github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'
-    # A retitle right after opening would otherwise race the first run.
+    # One at a time per PR, so a retitle right after opening can't race the
+    # first run. Queued, not cancelled: a push and an edit together would
+    # otherwise leave a cancelled check on the PR.
     concurrency:
       group: label-${{ github.event.pull_request.number }}
-      cancel-in-progress: true
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
