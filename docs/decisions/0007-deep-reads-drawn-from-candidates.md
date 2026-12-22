@@ -1,6 +1,6 @@
 # 0007: Deep-read candidates defined, and a deep read marked with a label
 
-Status: Proposed · 2026-12-22
+Status: Accepted · 2026-12-22
 
 ## Context
 
