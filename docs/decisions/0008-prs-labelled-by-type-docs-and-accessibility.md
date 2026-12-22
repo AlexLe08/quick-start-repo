@@ -16,11 +16,11 @@ labels left to the owner, and for the same labelling to come with this
 template. There, agents label each PR by hand as they open it
 (shrimp-fried-this-rice #255, whose `AGENTS.md` has the rule).
 
-| Option | Cost |
-| ------ | ---- |
-| **The type labels from the title by the workflow, the judgement labels by the agent** | Two places set labels; the workflow must not take off a label an agent added |
-| Every label by the agent, as in shrimp-fried-this-rice | A human's PR, or an agent that forgets, goes unlabelled; the release notes depend on it |
-| Every label by the workflow | It can't tell from the title whether a PR changes the docs or accessibility |
+| Option                                                                                | Cost                                                                                    |
+| ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| **The type labels from the title by the workflow, the judgement labels by the agent** | Two places set labels; the workflow must not take off a label an agent added            |
+| Every label by the agent, as in shrimp-fried-this-rice                                | A human's PR, or an agent that forgets, goes unlabelled; the release notes depend on it |
+| Every label by the workflow                                                           | It can't tell from the title whether a PR changes the docs or accessibility             |
 
 ## Decision
 
