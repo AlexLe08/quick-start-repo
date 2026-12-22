@@ -42,10 +42,14 @@ jobs:
   # adds enhancement, `fix` bug, `docs` documentation, `deps`
   # dependencies, `ci` ci, and a `!` (`feat!: …`) adds breaking. The labels
   # follow the title when it's edited. Not a required check. A fork's PR
-  # gets a read-only token, and Dependabot labels its own PRs, so both are
-  # skipped.
+  # and Dependabot's get a read-only token, so both are skipped (Dependabot
+  # labels its own dependencies anyway).
   label:
     if: github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'
+    # A retitle right after opening would otherwise race the first run.
+    concurrency:
+      group: label-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -74,9 +78,11 @@ jobs:
           fi
           # Labels aren't copied from a template, and a repository may have
           # deleted GitHub's defaults, so one missing is created first.
-          existing=" $(gh label list --limit 500 --json name --jq '.[].name' | tr '\n' ' ')"
+          # GitHub's label names ignore case, so `CI` counts as ci; --force
+          # keeps a label made meanwhile from failing the job.
+          existing=" $(gh label list --limit 500 --json name --jq '.[].name | ascii_downcase' | tr '\n' ' ')"
           create() {
-            [[ "$existing" == *" $1 "* ]] || gh label create "$1" --color "$2" --description "$3"
+            [[ "$existing" == *" $1 "* ]] || gh label create "$1" --color "$2" --description "$3" --force
           }
           have=" $(gh pr view "$PR" --json labels --jq '.labels[].name' | tr '\n' ' ')"
           for label in enhancement bug documentation dependencies ci breaking; do

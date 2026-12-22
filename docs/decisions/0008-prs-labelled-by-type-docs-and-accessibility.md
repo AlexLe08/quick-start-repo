@@ -8,7 +8,7 @@ Status: Proposed · 2026-12-22
 notes (`.github/release.yml`): `feat` as enhancement, `fix` as bug, and a
 `!` as breaking. Every other type got no label, so documentation, CI and
 dependency PRs couldn't be told apart in the PR list, and nothing marked
-a PR that changes how a page works with a keyboard or a screen reader.
+a PR that changes how a UI works with a keyboard or assistive technology.
 
 The owner asked for PRs to be labelled for sorting in
 shrimp-fried-this-rice (2026-12-22), with `deep-read` and the triage
@@ -28,8 +28,8 @@ The `label` job also labels `docs` as documentation, `deps` as
 dependencies and `ci` as ci, creating a label the repository lacks. An
 agent adds documentation to a PR of another type that changes
 `AGENTS.md`, a decision record or a plan, and accessibility to one that
-changes how a page works with a keyboard or a screen reader. `deep-read`,
-the `agent:*` labels and the triage labels stay the owner's.
+changes how a UI works with a keyboard or assistive technology.
+`deep-read`, the `agent:*` labels and the triage labels stay the owner's.
 
 **Why:** TODO(Alex)
 

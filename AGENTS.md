@@ -129,7 +129,7 @@ the workflow, indexed in its `README.md`.
   breaking). The agent opening it adds, with `gh pr create --label`,
   `documentation` to a PR of another type that changes `AGENTS.md`, a
   decision record or a plan, and `accessibility` to one that changes how
-  a page works with a keyboard or a screen reader. `deep-read`, the
+  a UI works with a keyboard or assistive technology. `deep-read`, the
   `agent:*` labels and the triage labels (`duplicate`, `invalid`,
   `wontfix`, `question`, `help wanted`, `good first issue`) are the
   owner's: agents never add or remove them.

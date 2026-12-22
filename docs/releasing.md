@@ -66,8 +66,10 @@ changes (CI, refactors, tests) get no line.
    or Releases → Draft a new release → Generate release notes. GitHub
    lists the PRs merged since the last tag, sorted by
    [`.github/release.yml`](../.github/release.yml) into breaking changes,
-   features, fixes and the rest, using the label `pr-title.yml` sets from
-   each title (`feat` → enhancement, `fix` → bug, a `!` → breaking).
+   features, fixes and the rest, using the type labels `pr-title.yml`
+   sets from each title (`feat` → enhancement, `fix` → bug, a `!` →
+   breaking; the others it sets are in
+   [decision 0008](decisions/0008-prs-labelled-by-type-docs-and-accessibility.md)).
    Dependabot's PRs are left out. Paste the changelog's section above the
    list if users read the release page.
 
