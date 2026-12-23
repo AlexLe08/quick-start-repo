@@ -31,7 +31,7 @@ agent adds documentation to a PR of another type that changes
 changes how a UI works with a keyboard or assistive technology.
 `deep-read`, the `agent:*` labels and the triage labels stay the owner's.
 
-**Why:** TODO(Alex)
+**Why:** I consider docs and ci related PRs just as important to be able to sort and filter for as the other labels. docs can be helpful for history tracking purposes regarding decisions made for design and system architecture. A label for ci can also be helpful for smiliar reasons for tracking ci implementations and when things change.
 
 ## Consequences
 
