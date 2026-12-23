@@ -1,7 +1,7 @@
 # Sorts the release notes GitHub writes for a release (Generate release
 # notes, or `gh release create --generate-notes`) by each PR's label.
-# The `label` job in workflows/pr-title.yml sets the label from the PR
-# title, so nobody labels by hand (docs/releasing.md).
+# The `label` job in workflows/pr-title.yml sets the type label from the
+# PR title, so nobody labels a type by hand (docs/releasing.md, decision 0008).
 changelog:
   exclude:
     # Dependency bumps; their PRs are still on GitHub.
