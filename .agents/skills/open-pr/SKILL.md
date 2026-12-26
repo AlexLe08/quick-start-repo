@@ -5,8 +5,9 @@ description: Opens the pull request for a finished task branch, with the title a
 
 # Open a pull request
 
-Opens the PR for one task branch. Never approve or review it; whether
-the main session then merges it is set under Merging in `AGENTS.md`.
+Opens the PR for one task branch. Never approve it or post a GitHub
+review; whether the main session then merges it is set under Merging in
+`AGENTS.md`.
 
 1. Check the branch is ready: everything committed (`git status` is
    clean) and `scripts/check.sh` passes.
@@ -26,13 +27,19 @@ the main session then merges it is set under Merging in `AGENTS.md`.
    `pr-title.yml`; never add `deep-read`.
 6. Post the file comments (`AGENTS.md`, Workflow, Review). Re-read the
    diff, then post one comment on each changed file: what changed and
-   why it had to change this way, about a paragraph.
-   `gh api repos/{owner}/{repo}/pulls/<n>/comments -f body=… -f path=<file>
-   -f commit_id=$(git rev-parse HEAD) -f subject_type=file`. Fix anything
-   found that shouldn't be there.
+   why it had to change this way, about a paragraph:
+
+   ```sh
+   gh api repos/{owner}/{repo}/pulls/<n>/comments -f body=… -f path=<file> \
+     -f commit_id="$(git rev-parse HEAD)" -f subject_type=file
+   ```
+
+   Fix anything found that shouldn't be there.
+
 7. Have the reviewer review the open PR, given the worktree and the PR
    number. Fix what it finds, or say why not; push the fixes, and edit
-   the file comments they made stale.
+   the file comments they made stale. Under `Merges: agents`, have the
+   reviewer review the new head again before merging.
 8. Report the PR's link and what it waits on: CI, then the owner's
    review and merge, or, with `Merges: agents`, the merge as `AGENTS.md`
    describes it.

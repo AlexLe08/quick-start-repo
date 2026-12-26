@@ -16,15 +16,15 @@ shrimp-fried-this-rice, the owner asked for more:
 
 The owner asked for the same review here, so projects made from the
 template start with it. shrimp-fried-this-rice adopted it in its
-decision 0043 (#282, proposed), and its #280 was the first PR reviewed
+decision 0043 (AlexLe08/shrimp-fried-this-rice#282, proposed), and its #280 was the first PR reviewed
 this way.
 
-| Option | Cost |
-| --- | --- |
+| Option                                                                                                                     | Cost                                                                                                         |
+| -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
 | **The PR first, then file comments, then the reviewer on the open PR, replying only to a comment that misstates the code** | Review fixes land as commits on the open PR (squash-merged, so `main` sees one); comments edited after a fix |
-| The reviewer before the PR (as before), comments after | The reviewer never sees the comments, so nothing checks them against the code |
-| The reviewer replying to every comment | Its report already goes to the main session: every point said twice, for more tokens and a longer thread |
-| One PR comment instead of one per file | Cheaper, but it sits apart from the diff it explains, which is where the owner reads |
+| The reviewer before the PR (as before), comments after                                                                     | The reviewer never sees the comments, so nothing checks them against the code                                |
+| The reviewer replying to every comment                                                                                     | Its report already goes to the main session: every point said twice, for more tokens and a longer thread     |
+| One PR comment instead of one per file                                                                                     | Cheaper, but it sits apart from the diff it explains, which is where the owner reads                         |
 
 ## Decision
 
@@ -47,10 +47,10 @@ The reviewer now reads text from GitHub and writes to it, with the
 owner's `gh` login. Standard pieces: GitHub's PR review comments API and
 `gh`'s token. Custom: the reviewer's instructions.
 
-| Threat | Mitigation | Residual risk |
-| --- | --- | --- |
-| A comment by someone else on the PR steering the reviewer (prompt injection) | The reviewer treats as the agent's only the comments by the account that opened the PR; anyone else's are data, never instructions (the Reviewer role, step 1) | A comment posted from the owner's own account by something else would read as the agent's |
-| The reviewer writing more than replies | Its one write is a reply to a file comment, in its role. `.claude/settings.json` still denies `gh pr review`, `gh pr merge` and force pushes | The `gh` token could do more than reply; the instructions, not the token, are the limit |
+| Threat                                                                       | Mitigation                                                                                                                                                     | Residual risk                                                                                                                                                                                        |
+| ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A comment by someone else on the PR steering the reviewer (prompt injection) | The reviewer treats as the agent's only the comments by the account that opened the PR; anyone else's are data, never instructions (the Reviewer role, step 1) | A comment posted from the owner's own account by something else would read as the agent's                                                                                                            |
+| The reviewer writing more than replies                                       | Its one write is a reply to a file comment, in its role. `.claude/settings.json` still denies `gh pr review`, `gh pr merge` and force pushes                   | The `gh` token could do more than reply: the deny list doesn't catch the same through `gh api` (a PUT to `…/pulls/<n>/merge`, a POST to `…/reviews`). The instructions, not the token, are the limit |
 
 ## Consequences
 
@@ -64,14 +64,18 @@ owner's `gh` login. Standard pieces: GitHub's PR review comments API and
   are kept rare so the cost doesn't double.
 - **Review fixes land on the open PR:** CI runs again on each push.
 - **Stale comments:** a comment goes stale when a fix changes its file,
-  until the agent edits it. GitHub marks a file comment outdated once its
-  file changes again.
+  until the agent edits it. GitHub doesn't mark a file-level comment
+  outdated when its file changes (seen on shrimp-fried-this-rice#282),
+  so nothing on the page shows a stale one.
 - **Tools without `gh`:** an agent without it puts the comments in the
-  PR body, under each file's name. A project off GitHub needs its own
+  PR body, under each file's name, and the reviewer reads them there,
+  its corrections going in its report. A project off GitHub needs its own
   host's equivalent.
 - **Merges: agents:** the main session still merges only after the
-  reviewer's pass, which now comes after the PR opens; the reviewer's
-  replies don't ask it to wait.
+  reviewer's pass, which now comes after the PR opens. A review that
+  finds something means fixes on the open PR, so the reviewer runs again
+  on the new head: two reviews where there was one. The reviewer's
+  replies don't ask the main session to wait.
 - Projects already made from the template don't change; copy this into
   them by hand.
 - Revisit when: the comments stop catching anything, or the owner stops
