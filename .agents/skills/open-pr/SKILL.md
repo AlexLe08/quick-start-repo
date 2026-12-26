@@ -1,6 +1,6 @@
 ---
 name: open-pr
-description: Opens the pull request for a finished task branch, with the title and body this project expects. Use when a task's branch is committed, pushed and reviewed, and it's time for the PR.
+description: Opens the pull request for a finished task branch, with the title and body this project expects, then posts a comment on each changed file and has the reviewer review the open PR. Use when a task's branch is committed and `scripts/check.sh` passes, and it's time for the PR.
 ---
 
 # Open a pull request
@@ -9,8 +9,7 @@ Opens the PR for one task branch. Never approve or review it; whether
 the main session then merges it is set under Merging in `AGENTS.md`.
 
 1. Check the branch is ready: everything committed (`git status` is
-   clean), `scripts/check.sh` passes, and the reviewer's verdict was
-   pass, or each of its findings is fixed or answered.
+   clean) and `scripts/check.sh` passes.
 2. Push it: `git push -u origin <branch>` (never `--force`, never
    `main`).
 3. Write the title as a commit subject in Conventional Commits form, the
@@ -25,6 +24,15 @@ the main session then merges it is set under Merging in `AGENTS.md`.
    adding `--label documentation` or `--label accessibility` where
    `AGENTS.md`'s Labels say so. The type's label comes from
    `pr-title.yml`; never add `deep-read`.
-6. Report the PR's link and what it waits on: CI, then the owner's
+6. Post the file comments (`AGENTS.md`, Workflow, Review). Re-read the
+   diff, then post one comment on each changed file: what changed and
+   why it had to change this way, about a paragraph.
+   `gh api repos/{owner}/{repo}/pulls/<n>/comments -f body=… -f path=<file>
+   -f commit_id=$(git rev-parse HEAD) -f subject_type=file`. Fix anything
+   found that shouldn't be there.
+7. Have the reviewer review the open PR, given the worktree and the PR
+   number. Fix what it finds, or say why not; push the fixes, and edit
+   the file comments they made stale.
+8. Report the PR's link and what it waits on: CI, then the owner's
    review and merge, or, with `Merges: agents`, the merge as `AGENTS.md`
    describes it.

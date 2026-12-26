@@ -50,7 +50,7 @@ Every project gets:
 | `AGENTS.md` | Instructions for any AI agent: workflow, docs, hard rules. The language's commands are added to it. |
 | `CLAUDE.md` | Imports `AGENTS.md`, plus what is specific to Claude Code |
 | `.claude/settings.json` | Shared Claude Code permissions: no force pushes, no pushes to `main`, no skipping the pre-commit hook, no merging or reviewing PRs, no reading `.env`, no global Git config, no `docker compose down -v` |
-| `.claude/agents/` | Subagents for the roles in `AGENTS.md`: a planner and a reviewer (read-only) and an implementer |
+| `.claude/agents/` | Subagents for the roles in `AGENTS.md`: a planner (read-only), a reviewer (reads the open PR and its file comments, replying only to one that misstates the code) and an implementer |
 | `.agents/skills/` | Skills any agent can follow (`open-pr`, `decision-record`), linked from `.claude/skills/` for Claude Code |
 | `.github/pull_request_template.md` | What changed, screenshots, checklist, what wasn't verified |
 | `.github/ISSUE_TEMPLATE/` | Issue forms for bug reports and feature requests, which label the issue `bug` or `enhancement` |
