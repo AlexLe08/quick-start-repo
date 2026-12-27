@@ -123,8 +123,9 @@ the workflow, indexed in its `README.md`.
     to change this way. Use
     `gh api repos/{owner}/{repo}/pulls/<n>/comments` with
     `subject_type=file`, `path` and `commit_id` (the head), as
-    `gh pr review` is denied. Each is about a paragraph, longer only for a
-    drastic change. A bookkeeping file (`docs/status.md`) gets a
+    `gh pr review` is denied. Each is a few sentences (about 500
+    characters); a longer one splits into short paragraphs, and only a
+    drastic change needs more than two. A bookkeeping file (`docs/status.md`) gets a
     sentence, and a file moved unchanged says what it came from. A change
     that shouldn't be there, found while writing, is fixed before the
     review. Without `gh`, the comments go in the PR body, under each
@@ -136,8 +137,8 @@ the workflow, indexed in its `README.md`.
   - **Replies.** On GitHub, the reviewer replies only to a comment that
     misstates the code, so the thread the owner reads corrects itself.
     Agreement and other findings go in its report.
-  - **After the fixes.** Push them, edit any file comment they made
-    stale, and add a **Review** section to the PR body (the template has
+  - **After the fixes.** Push them, rewrite any file comment they made
+    stale so it describes the final diff (not notes added to its end), and add a **Review** section to the PR body (the template has
     it): each finding, its severity, and what was done about it, fixed or
     why not, and the replies the reviewer posted. The review then
     outlives the session it ran in. Under `Merges: agents`, the reviewer runs again on the new
