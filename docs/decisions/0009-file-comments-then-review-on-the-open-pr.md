@@ -36,7 +36,11 @@ PR, the diff and the comments, checking that each comment says what the
 code does. It replies on GitHub only to a comment that misstates the
 code; everything else goes in its report. The main session fixes or
 answers each finding, pushes, and edits the comments a fix made stale.
-`AGENTS.md` (Workflow, Review; the Reviewer role), the `open-pr` skill
+Then it adds a **Review** section to the PR body: each finding, its
+severity, and what was done about it, so the review outlives the session
+it ran in (shrimp-fried-this-rice's owner added this when accepting its
+0043). `AGENTS.md` (Workflow, Review; the Reviewer role), the pull
+request template, the `open-pr` skill
 and `.claude/agents/reviewer.md` say so.
 
 **Why:** TODO(Alex)

@@ -136,8 +136,11 @@ the workflow, indexed in its `README.md`.
   - **Replies.** On GitHub, the reviewer replies only to a comment that
     misstates the code, so the thread the owner reads corrects itself.
     Agreement and other findings go in its report.
-  - **After the fixes.** Push them, and edit any file comment they made
-    stale. Under `Merges: agents`, the reviewer runs again on the new
+  - **After the fixes.** Push them, edit any file comment they made
+    stale, and add a **Review** section to the PR body (the template has
+    it): each finding, its severity, and what was done about it, fixed or
+    why not, and the replies the reviewer posted. The review then
+    outlives the session it ran in. Under `Merges: agents`, the reviewer runs again on the new
     head before the merge: its pass must be for the head that merges.
 - Stage files by name and check `git diff --staged` before committing,
   never `git commit -a`: an editor or tool may have changed tracked files.

@@ -37,8 +37,10 @@ review; whether the main session then merges it is set under Merging in
    Fix anything found that shouldn't be there.
 
 7. Have the reviewer review the open PR, given the worktree and the PR
-   number. Fix what it finds, or say why not; push the fixes, and edit
-   the file comments they made stale. Under `Merges: agents`, have the
+   number. Fix what it finds, or say why not; push the fixes, edit the
+   file comments they made stale, and fill in the PR body's Review
+   section: each finding, its severity, and what was done about it.
+   Under `Merges: agents`, have the
    reviewer review the new head again before merging.
 8. Report the PR's link and what it waits on: CI, then the owner's
    review and merge, or, with `Merges: agents`, the merge as `AGENTS.md`
