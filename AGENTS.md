@@ -121,9 +121,9 @@ the workflow, indexed in its `README.md`.
   - **File comments.** The agent that opened the PR re-reads the diff and
     posts one comment on each changed file: what changed and why it had to
     change this way. Use `gh api repos/{owner}/{repo}/pulls/<n>/comments`
-    with `subject_type=file`, `path` and `commit_id` (the head), as `gh pr
-    review` is denied. Each is a few sentences (about 500 characters); a
-    longer one splits into short paragraphs, and only a drastic change
+    with `subject_type=file`, `path` and `commit_id` (the head), as
+    `gh pr review` is denied. Each is a few sentences (about 500
+    characters); a longer one splits into short paragraphs, and only a drastic change
     needs more than two. A bookkeeping file (`docs/status.md`) gets a
     sentence, and a file moved unchanged says what it came from. A change
     that shouldn't be there, found while writing, is fixed before the
