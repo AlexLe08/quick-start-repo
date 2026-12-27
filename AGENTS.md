@@ -380,5 +380,6 @@ never change it.
 
 Switching to `agents` also means deleting `"Bash(gh pr merge *)"` from
 the `deny` list in `.claude/settings.json`, which blocks merging while
-the line says `owner`. Approving PRs, pushing release tags and approving
+the line says `owner`. Its `gh api` rules (merging, reviews, GraphQL)
+stay: an agents-mode merge uses `gh pr merge`, never the API. Approving PRs, pushing release tags and approving
 deploys stay with the owner either way.
