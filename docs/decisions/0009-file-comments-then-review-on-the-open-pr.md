@@ -1,6 +1,6 @@
 # 0009: File comments on the open PR, then the reviewer reads them
 
-Status: Proposed · 2026-12-26
+Status: Accepted · 2026-12-27
 
 ## Context
 
@@ -16,7 +16,7 @@ shrimp-fried-this-rice, the owner asked for more:
 
 The owner asked for the same review here, so projects made from the
 template start with it. shrimp-fried-this-rice adopted it in its
-decision 0043 (AlexLe08/shrimp-fried-this-rice#282, proposed), and its #280 was the first PR reviewed
+decision 0043 (AlexLe08/shrimp-fried-this-rice#282, accepted 2026-12-27), and its #280 was the first PR reviewed
 this way.
 
 | Option                                                                                                                     | Cost                                                                                                         |
@@ -43,7 +43,7 @@ it ran in (shrimp-fried-this-rice's owner added this when accepting its
 request template, the `open-pr` skill
 and `.claude/agents/reviewer.md` say so.
 
-**Why:** TODO(Alex)
+**Why:** As part of the process to integrate a multi agent workflow, I chose github comments as a way for agents to leave behind some degree of the work they did so that any info or context isn't simply buried in a session that may be deleted shortly. This also may help human readers by having a standout summary of the diff, and the logic that was used to reach those specific changes.
 
 ## Threat model
 
@@ -51,10 +51,10 @@ The reviewer now reads text from GitHub and writes to it, with the
 owner's `gh` login. Standard pieces: GitHub's PR review comments API and
 `gh`'s token. Custom: the reviewer's instructions.
 
-| Threat                                                                       | Mitigation                                                                                                                                                                                                                                                                                    | Residual risk                                                                                                                                                                                                                                                                                                       |
-| ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A comment by someone else on the PR steering the reviewer (prompt injection) | The reviewer treats as the agent's only the comments by the account that opened the PR; anyone else's are data, never instructions (the Reviewer role, step 1)                                                                                                                                | A comment posted from the owner's own account by something else would read as the agent's                                                                                                                                                                                                                           |
-| The reviewer writing more than replies                                       | Its one write is a reply to a file comment, in its role. `.claude/settings.json` denies `gh pr review`, `gh pr merge` and force pushes, and the same through `gh api`: `gh api *pulls/*/merge*`, `gh api *pulls/*/reviews*` and `gh api graphql*` (where merging and reviewing are mutations) | Deny rules match the command as written, so a script, `sh -c` or `curl` with `gh auth token` still gets past them; the `gh` token can do anything the owner can. Only GitHub can refuse it for good, with an agents' account that can't merge or approve (shrimp-fried-this-rice proposes one in its decision 0044) |
+| Threat                                                                       | Mitigation                                                                                                                                                                                                                                                                                    | Residual risk                                                                                                                                                                                                                                                                                                      |
+| ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| A comment by someone else on the PR steering the reviewer (prompt injection) | The reviewer treats as the agent's only the comments by the account that opened the PR; anyone else's are data, never instructions (the Reviewer role, step 1)                                                                                                                                | A comment posted from the owner's own account by something else would read as the agent's                                                                                                                                                                                                                          |
+| The reviewer writing more than replies                                       | Its one write is a reply to a file comment, in its role. `.claude/settings.json` denies `gh pr review`, `gh pr merge` and force pushes, and the same through `gh api`: `gh api *pulls/*/merge*`, `gh api *pulls/*/reviews*` and `gh api graphql*` (where merging and reviewing are mutations) | Deny rules match the command as written, so a script, `sh -c` or `curl` with `gh auth token` still gets past them; the `gh` token can do anything the owner can. Only GitHub can refuse it for good, with an agents' account that can't merge or approve (shrimp-fried-this-rice sets one up in its decision 0044) |
 
 ## Consequences
 
