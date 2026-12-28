@@ -21,6 +21,12 @@ Otherwise "None: no visible change."
 - [ ] `docs/roadmap.md`: Done entry added, and its Next up or Later item moved or removed
 - [ ] A decision record in `docs/decisions/` if this changes how the project is built or worked on
 
+## Review
+
+<!-- Filled in after the review (AGENTS.md, Workflow, Review): each
+finding with its severity, and what was done about it (fixed, or why
+not); the replies the reviewer posted; or "No findings". -->
+
 ## Not verified
 
 <!-- Anything you couldn't check, or "Nothing". -->
