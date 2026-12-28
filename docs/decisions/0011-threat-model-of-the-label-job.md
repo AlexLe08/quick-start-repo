@@ -45,7 +45,7 @@ The `label` job stays as 0008 has it. Its token, the title it reads and
 the action beside it are treated as the threat model below has them. No
 code changes.
 
-**Why:** TODO(Alex)
+**Why:** This is simply enforcing the standard of including threat models to decision docs. Regarding the threat model itself, all points are acceptable for projects starting out with this repository as a template.
 
 ## Threat model
 
