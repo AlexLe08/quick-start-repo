@@ -23,9 +23,11 @@ Otherwise "None: no visible change."
 
 ## Review
 
-<!-- Filled in after the review (AGENTS.md, Workflow, Review): each
-finding with its severity, and what was done about it (fixed, or why
-not); the replies the reviewer posted; or "No findings". -->
+<!-- Filled in after the review (AGENTS.md, Workflow, Review): the model
+that reviewed ("Reviewed on Sonnet", or "Reviewed on Opus, deep-read
+candidate"), then each finding with its severity, and what was done
+about it (fixed, or why not); the replies the reviewer posted; or "No
+findings". -->
 
 ## Not verified
 

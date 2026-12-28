@@ -132,18 +132,25 @@ the workflow, indexed in its `README.md`.
   - **The reviewer** (see Agent workflow) is given the worktree and the
     PR number. It reads the diff and the file comments, and checks that
     each comment says what the code does. Its report comes back to the
-    main session, which fixes what it finds or says why not.
+    main session, which fixes what it finds or says why not. It runs on a
+    cheaper model, and on the tool's strongest for a deep-read candidate
+    (Working habits, habit 1): in Claude Code, Sonnet by default (the
+    reviewer's file) and Opus through the Agent tool's `model: opus`. A
+    PR the cheaper review marks a candidate unexpectedly is reviewed
+    again on the stronger model
+    ([decision 0010](docs/decisions/0010-reviewer-model-by-risk.md)).
   - **Replies.** On GitHub, the reviewer replies only to a comment that
     misstates the code, so the thread the owner reads corrects itself.
     Agreement and other findings go in its report.
   - **After the fixes.** Push them, rewrite any file comment they made
     stale so it describes the final diff (not notes added to its end), and
-    add a **Review** section to the PR body (the template has it): each
-    finding, its severity, and what was done about it, fixed or why not,
-    and the replies the reviewer posted. The review then outlives the
-    session it ran in. Under `Merges: agents`, the reviewer runs again on
-    the new head before the merge: its pass must be for the head that
-    merges.
+    add a **Review** section to the PR body (the template has it): the
+    model that reviewed, each finding, its severity, and what was done
+    about it, fixed or why not, and the replies the reviewer posted. The
+    review then outlives the session it ran in, and the model line shows
+    how the cheaper model's reviews compare (decision 0010). Under
+    `Merges: agents`, the reviewer runs again on the new head before the
+    merge: its pass must be for the head that merges.
 - Stage files by name and check `git diff --staged` before committing,
   never `git commit -a`: an editor or tool may have changed tracked files.
 - Open the PR with `gh pr create --title "<type>: …" --body-file <file>`,
@@ -352,7 +359,10 @@ anything that reaches production or a live service.
      misstates the code, leaves out a change in its file, or gives a
      reason the code doesn't bear out is should-fix; a missing comment is
      a nit.
-3. Run `scripts/check.sh` to confirm the result.
+3. Run `scripts/check.sh` to confirm the result. Skip it only when the
+   diff changes only Markdown that no test or check reads and every CI
+   check passed on the PR's head (`gh pr checks`); if CI is pending or
+   didn't run, run the script (decision 0010).
 4. For each file comment that misstates the code, reply on GitHub:
    `gh api repos/{owner}/{repo}/pulls/<n>/comments/<id>/replies -f body=…`,
    saying what the code does instead, in a sentence or two. Reply to
