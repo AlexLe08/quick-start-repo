@@ -1,6 +1,6 @@
 # 0010: The reviewer on a cheaper model, the strongest for deep-read candidates
 
-Status: Proposed · 2026-12-27
+Status: Accepted · 2026-12-27
 
 ## Context
 
@@ -38,16 +38,16 @@ on the stronger model. Another tool does the same with its own cheaper
 and stronger models.
 
 The reviewer skips `scripts/check.sh` only when the diff changes only
-Markdown that no test or check reads and CI's check passed on the PR's
-head; otherwise it runs it, since CI may not have run (a stacked PR's
-base isn't `main`) or a test may read a Markdown file.
+Markdown that no test or check reads and every CI check passed on the
+PR's head; otherwise it runs it, since CI may be pending or not have run
+(a stacked PR's base isn't `main`), or a test may read a Markdown file.
 
 The PR body's Review section names the model that reviewed, so the
 cheaper model's reviews can be compared with the stronger one's over
 time. `AGENTS.md` (Workflow, Review, and the Reviewer role), the PR
 template, the `open-pr` skill and the reviewer's file say so.
 
-**Why:** TODO(Alex)
+**Why:** As I gradually start to implement a multi agent workflow, I need to balance my token usage so I don't hit my weekly limits frequently. One of the first steps towards this is utilizing different cheaper models to handle less complex tasks, rather than having Opus for every task, and having Sonnet on code reviews make a great sample to observe the quality compared to Opus.
 
 ## Consequences
 
