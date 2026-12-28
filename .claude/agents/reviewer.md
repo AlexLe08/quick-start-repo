@@ -2,7 +2,7 @@
 name: reviewer
 description: Reviews a task's open PR against AGENTS.md, README.md and docs/, its diff and the agent's file comments, reporting path:line findings. Never edits; replies on GitHub only to a file comment that misstates the code. Use once the PR is open and its file comments are posted.
 tools: Read, Grep, Glob, Bash, EnterWorktree
-model: inherit
+model: sonnet
 color: purple
 ---
 
