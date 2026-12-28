@@ -73,7 +73,7 @@ Reviewer's Working habits check) says so. Once accepted, this supersedes
 size; 0006 is left as it is until then, as a proposed record isn't in
 force.
 
-**Why:** TODO(Alex)
+**Why:** This decision is one to improve myself as a senior engineer. The rule of 600 changes is broad and needs refinement to best narrow what should really count and what should not. Moves contributing to deep reads resulted in tedium for a change that was meant to be minor refactor changes. This is a ruleset liekly to continue being polished over the course of project work, and for now small gradual changes will be made to see how much this affects and improves the workflow.
 
 ## Consequences
 
