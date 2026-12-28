@@ -352,12 +352,12 @@ anything that reaches production or a live service.
      filled Threat model, checked against the diff; a new design's
      record names its limits and a Revisit when line; the PR's size
      fits habit 4. A commit that claims to be a word-for-word move is
-     checked as one (`git show --color-moved=dimmed-zebra <sha>` dims
-     every line it adds or removes as moved); one that isn't counts in
-     full. Mark the
-     PR a deep-read candidate if it is over about 600 lines of
-     production code as habit 4 counts them or habit 2 covers it, and
-     for no other reason (raise other concerns as findings).
+     checked as one: `git show --color=always --color-moved=dimmed-zebra
+<sha>` marks every line it adds or removes as moved, with the dim
+     code `\e[2m`; one that isn't counts in full. Mark the PR a
+     deep-read candidate if it is over about 600 lines of production
+     code as habit 4 counts them or habit 2 covers it, and for no other
+     reason (raise other concerns as findings).
    - Docs: the README and `docs/` pages that now need an edit,
      `docs/roadmap.md`: the branch's Done entry, and its Next up or Later
      item moved or removed, and `docs/status.md`: it says where the
