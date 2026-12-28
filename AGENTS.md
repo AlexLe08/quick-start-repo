@@ -194,11 +194,11 @@ Toolset repos: dotfiles, quick-start-repo, job-huntinator
    adds the `deep-read` label to it, so the weekly status report can
    count it. No comment or review is needed, and agents never add or
    remove the label. A deep-read candidate is a PR over about 600 lines
-   of production code (habit 4) or a change habit 2 covers, and
-   nothing else. The week's deep reads are drawn from the candidates:
-   habit 2's first, each group largest first. A candidate may merge
-   without one; the weekly status report lists it as having no
-   `deep-read` label
+   of production code as habit 4 counts them (a word-for-word move left
+   out) or a change habit 2 covers, and nothing else. The week's deep
+   reads are drawn from the candidates: habit 2's first, each group
+   largest first. A candidate may merge without one; the weekly status
+   report lists it as having no `deep-read` label
    ([decision 0007](docs/decisions/0007-deep-reads-drawn-from-candidates.md)).
 2. **Model threats before building, and use standard tools.** A change
    that touches authentication or authorization, cryptography, secrets,
@@ -218,8 +218,12 @@ Toolset repos: dotfiles, quick-start-repo, job-huntinator
    and shipped on its own, at most about 600 changed lines of production
    code. Tests, docs, lockfiles, generated files and recorded fixtures
    don't count: tests are as long as the behaviour needs, and a PR isn't
-   cut thinner to test less. Over 600, the plan says why the change
-   can't be thinner and the reviewer marks it for the owner's deep read.
+   cut thinner to test less. Nor does code moved word for word in a
+   commit of its own (a file split, say); the edits around the move
+   count, and a move of code habit 2 covers is still a habit 2 change
+   ([decision 0012](docs/decisions/0012-moved-code-in-pr-size.md)).
+   Over 600, the plan says why the change can't be thinner and the
+   reviewer marks it for the owner's deep read.
    A plan whose PRs would give the week more than 10 deep-read
    candidates (habit 1) says so, so the owner can cut thinner or choose
    which to read before the work starts.
@@ -347,8 +351,12 @@ anything that reaches production or a live service.
    - Working habits: a change habit 2 covers links a record with a
      filled Threat model, checked against the diff; a new design's
      record names its limits and a Revisit when line; the PR's size
-     fits habit 4. Mark the PR a deep-read candidate if it is over about
-     600 lines of production code or habit 2 covers it, and for no other
+     fits habit 4. A commit that claims to be a word-for-word move is
+     checked as one: `git show --color=always --color-moved=dimmed-zebra
+<sha>` marks every line it adds or removes as moved, with the dim
+     code `\e[2m`; one that isn't counts in full. Mark the PR a
+     deep-read candidate if it is over about 600 lines of production
+     code as habit 4 counts them or habit 2 covers it, and for no other
      reason (raise other concerns as findings).
    - Docs: the README and `docs/` pages that now need an edit,
      `docs/roadmap.md`: the branch's Done entry, and its Next up or Later
