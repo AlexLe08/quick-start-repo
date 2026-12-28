@@ -360,8 +360,9 @@ anything that reaches production or a live service.
      reason the code doesn't bear out is should-fix; a missing comment is
      a nit.
 3. Run `scripts/check.sh` to confirm the result. Skip it only when the
-   diff changes only Markdown that no test or check reads and CI's
-   check passed on the PR's head (decision 0010).
+   diff changes only Markdown that no test or check reads and every CI
+   check passed on the PR's head (`gh pr checks`); if CI is pending or
+   didn't run, run the script (decision 0010).
 4. For each file comment that misstates the code, reply on GitHub:
    `gh api repos/{owner}/{repo}/pulls/<n>/comments/<id>/replies -f body=…`,
    saying what the code does instead, in a sentence or two. Reply to
